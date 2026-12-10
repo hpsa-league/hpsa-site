@@ -200,7 +200,10 @@ window.HPSA = {
     ]},
     { label: "Schedule",             href: "schedule.html" },
     { label: "Playoffs",             href: "playoffs.html" },
-    { label: "Rules and Resources",    href: "rules.html" },
+    { label: "Rules and Resources", children: [
+      { label: "Rules and Documents", href: "rules.html" },
+      { label: "Fields",              href: "fields.html" }
+    ]},
     { label: "Community Businesses", href: "businesses.html" },
     { label: "Free Agency",          href: "free-agency.html" },
     { label: "HPSA History",         href: "history.html" },

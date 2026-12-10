@@ -406,3 +406,59 @@ html { scroll-behavior: smooth; }
 @media (max-width: 1180px) {
   .subsub { padding-left: 1rem; }
 }
+
+/* Fields page */
+.field-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 1.75rem; }
+@media (min-width: 900px) { .field-grid { grid-template-columns: repeat(2, 1fr); } }
+.field-card { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem 1.25rem; }
+.field-card h2 { font-size: 1.4rem; margin: 0 0 .25rem; color: var(--navy); }
+.field-addr { margin: 0 0 .4rem; }
+.field-dir { font-weight: 700; }
+.field-map { width: 100%; height: 280px; border: 0; border-radius: 8px; margin-top: .5rem; background: var(--tint); }
+
+/* Rules and documents */
+.rules-doc { max-width: 52rem; }
+.rules-org { margin: 0; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
+.rules-rev { margin: .2rem 0 1rem; font-weight: 700; }
+.rules-lead { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem; }
+.rules-doc .section-title { margin-top: 2.5rem; }
+.rules-list { padding-left: 1.4rem; margin: 1rem 0 0; }
+.rules-list > li { margin: 0 0 .85rem; line-height: 1.55; padding-left: .25rem; }
+.rules-list > li::marker { color: var(--blue); font-weight: 800; }
+.rule-sub { margin: .4rem 0; padding-left: 1.2rem; }
+.rules-back { margin-top: 2.5rem; font-weight: 700; }
+.doc-list { list-style: none; padding: 0; margin: 1.25rem 0 1.5rem; display: grid; gap: .9rem; }
+.doc-link { display: block; padding: 1rem 1.25rem; border: 2px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; color: var(--navy); }
+.doc-link:hover, .doc-link:focus-visible { border-color: var(--blue); background: var(--tint); }
+.doc-name { display: block; font-size: 1.2rem; font-weight: 800; }
+.doc-meta { display: block; margin-top: .15rem; color: #4a5a78; }
+@media print { #site-header, #site-footer, .rules-back, .stitch { display: none !important; } }
+.rules-doc ~ * {} body[data-page="rules"] .page-head h1 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); line-height: 1.15; }
+
+/* Variations table: a real table on wide screens, stacked cards on phones */
+.rules-wide { max-width: none; }
+.rv-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; background: #fff; }
+.rv-table th { background: var(--blue); color: #fff; text-align: left; padding: .6rem .75rem; font-size: .95rem; }
+.rv-table td { padding: .7rem .75rem; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.rv-table tbody tr:nth-child(even) td { background: #f5f8fc; }
+.rv-table td p { margin: 0 0 .5rem; } .rv-table td p:last-child { margin-bottom: 0; }
+.rv-n { width: 4.5rem; font-weight: 800; color: var(--blue); }
+.rv-d { width: 14rem; font-weight: 800; }
+.rv-s { width: 13rem; }
+.rules-note { margin-top: 1.5rem; font-weight: 800; }
+@media (max-width: 800px) {
+  .rv-table, .rv-table tbody, .rv-table tr, .rv-table td { display: block; width: auto; }
+  .rv-table thead { position: absolute; left: -9999px; }
+  .rv-table tr { border: 2px solid var(--line); border-radius: 12px; margin-bottom: 1rem; padding: .35rem .15rem; }
+  .rv-table td, .rv-table tbody tr:nth-child(even) td { border: 0; background: transparent; padding: .3rem .75rem; width: auto; }
+  .rv-table td::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #4a5a78; }
+  .rv-n { font-size: 1.1rem; } .rv-n::before { display: inline; margin-right: .4rem; }
+}
+@media print { .rv-table tr { break-inside: avoid; } }
+
+/* League rules page */
+.rl-toc { background: var(--tint); border-radius: 12px; padding: .9rem 1.25rem; margin: 1.25rem 0 .5rem; }
+.rl-toc ul { list-style: none; padding: 0; margin: .4rem 0 0; display: grid; gap: .25rem .75rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.rl-sec { scroll-margin-top: 1rem; margin-top: 1.9rem; padding-top: 1.2rem; border-top: 2px solid var(--line); }
+.rl-sec h3 { font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); margin: 0 0 .5rem; }
+.rl-sec p { line-height: 1.6; margin: 0 0 .7rem; }

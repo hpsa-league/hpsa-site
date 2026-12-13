@@ -158,7 +158,7 @@
     });
 
     var banner = el('a', { class: 'top-banner', href: 'index.html', 'aria-label': CFG.fullName + ' home' },
-      el('img', { src: 'assets/banner.png', alt: CFG.fullName, width: '2000', height: '247' }));
+      el('img', { src: 'assets/banner.png', alt: CFG.fullName, width: '2400', height: '296' }));
     host.replaceWith(el('div', {}, el('a', { class: 'skip', href: '#main' }, 'Skip to content'), banner, header));
   }
 

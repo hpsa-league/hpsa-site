@@ -44,6 +44,7 @@ window.HPSA = {
 
   // How many game nights (or weeks) to show at a time on division and league schedules. 0 = show every game.
   schedulePageSize: 4,
+  autoRefreshMinutes: 5,          // live-data pages reload themselves this often while someone is viewing them (0 = never)
 
   /* ---- PLAYOFFS --------------------------------------------------------
      Paste the published CSV link of the "playoffs" tab here

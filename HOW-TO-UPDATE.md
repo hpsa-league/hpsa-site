@@ -306,3 +306,7 @@ Download the whole repository as a zip from GitHub (**Code > Download ZIP**) onc
 - **PDF downloads.** The PDFs are files in the `docs` folder (`HPSA-League-Specific-Rules-2027.pdf`, `HPSA-Variations-From-Softball-Canada-2027.pdf`, `HPSA-Condensed-Rules-2027.pdf`). They do **not** update by themselves. When you change a rules page, upload the new page and the new PDF together. (Or, in Chrome, open the page, press Ctrl+P, choose **Save as PDF**, and upload the saved file to `docs` using the same file name.)
 - **To add a document:** copy one of the pages, change the text, and add a new button to `rules.html`.
 - **Fields** (`fields.html`) shows each diamond's address, a map and a directions link. To change an address, edit it in the file (in the address line and in the map and directions links).
+
+## Pages that refresh themselves
+
+The home, division, schedule, playoffs, team and game pages reload their data on their own about every 5 minutes, but only while the page is open on screen and the person has not touched it for a couple of minutes, so nobody loses their place. To change how often, edit `autoRefreshMinutes` in `config.js` (set it to `0` to turn it off). Data from the sheets still takes about 5 minutes to reach the site after you type it in, so players may see a new score up to roughly 10 minutes later. Nobody needs a hard refresh.

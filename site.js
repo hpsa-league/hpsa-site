@@ -1535,6 +1535,32 @@
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  // Pages with live data reload themselves every few minutes, but only while someone is looking at them
+  // and has not touched the page for a little while, so nobody loses their place mid-read.
+  (function autoRefresh() {
+    var pages = { home: 1, division: 1, schedule: 1, playoffs: 1, team: 1, game: 1 };
+    if (!pages[document.body.getAttribute('data-page')]) return;
+    var minutes = CFG.autoRefreshMinutes === undefined ? 5 : Number(CFG.autoRefreshMinutes);
+    if (!(minutes > 0)) return;
+    var every = minutes * 60000, idleNeeded = Math.min(120000, every / 2);
+    var loaded = Date.now(), touched = Date.now();
+    ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(function (ev) {
+      window.addEventListener(ev, function () { touched = Date.now(); }, { passive: true });
+    });
+    function due() {
+      var now = Date.now();
+      if (document.visibilityState !== 'visible') return false;
+      if (now - loaded < every || now - touched < idleNeeded) return false;
+      var f = document.activeElement;
+      return !(f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName));
+    }
+    function check() { if (due()) location.reload(); }
+    setInterval(check, Math.min(30000, every / 2));
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && Date.now() - loaded >= every) location.reload();
+    });
+  })();
+
   // exposed for testing only
   window.__hpsa = { parseCSV: parseCSV, parseWhen: parseWhen, slugify: slugify, buildTable: buildTable };
 })();

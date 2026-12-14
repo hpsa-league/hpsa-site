@@ -260,7 +260,7 @@ The names show in small grey text under the team, and the search box finds a pla
 The site already has page titles, descriptions, a sitemap (`sitemap.xml`) and a `robots.txt`. Every page opens with a sentence that names softball, Hendon Park, Toronto and Scarborough, and the home page has an "About HPSA" paragraph and hidden league details for search engines. When you write new text for a page, use plain words people would search for (softball, the division night, Toronto, Scarborough). Two jobs for you:
 
 1. **Register with Google Search Console (free):** go to search.google.com/search-console, add the site's address, and verify it. Then open **Sitemaps** and enter `sitemap.xml`. This tells Google the site exists.
-2. **When hpsa.ca points to this site:** the address `https://hpsa-league.github.io/hpsa-site/` appears in every page's `<link rel="canonical">`, in `sitemap.xml`, `robots.txt` and the structured data on `index.html`. Replace it with `https://hpsa.ca/` in those files.
+2. **When hpsa.ca points to this site:** the address `https://hpsa.ca/` appears in every page's `<link rel="canonical">`, in `sitemap.xml`, `robots.txt` and the structured data on `index.html`. Replace it with `https://hpsa.ca/` in those files.
 
 A note on team pages: a team's page address ends in `#team-name`, and Google treats everything after the `#` as the same page, so individual team pages will not appear separately in search. The division pages, schedule, playoffs and history pages will.
 
